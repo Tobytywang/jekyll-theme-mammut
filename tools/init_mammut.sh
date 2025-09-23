@@ -90,8 +90,8 @@ init_files() {
   rm -rf _posts/*
 
   # modify name from chirpy to mammut
-  mv jekyll-theme-chirpy.gemspec jekyll-theme-mammut.gemspec
-  mv assets/css/jekyll-theme-chirpy.scss assets/css/jekyll-theme-mammut.scss
+  [[ -f "jekyll-theme-chirpy.gemspec" ]] && mv jekyll-theme-chirpy.gemspec jekyll-theme-mammut.gemspec
+  [[ -f "jekyll-theme-chirpy.scss" ]] && mv assets/css/jekyll-theme-chirpy.scss assets/css/jekyll-theme-mammut.scss
   _sedi '/^[[:space:]]*spec.name/s/chirpy/mammut/' jekyll-theme-mammut.gemspec
   _sedi '/^[[:space:]]*"name":/s/chirpy/mammut/' package.json
   
